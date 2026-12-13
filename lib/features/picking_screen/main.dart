@@ -202,7 +202,7 @@ class _PickingScreenState extends State<PickingScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final _hintColor = Theme.of(context).hintColor;
+    final hintColor = Theme.of(context).hintColor;
 
     return Center(
       child: Padding(
@@ -242,7 +242,7 @@ class _PickingScreenState extends State<PickingScreen> {
                           hintText: "N° de Picking",
                           hintStyle: textTheme.bodyLarge?.copyWith(
                             fontWeight: .bold,
-                            color: _hintColor,
+                            color: hintColor,
                           ),
                         ),
                         inputFormatters: [
