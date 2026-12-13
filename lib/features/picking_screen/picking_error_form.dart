@@ -35,8 +35,6 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
   PickingErrorEnum? _selectedErrorType;
   RadioGroupPickingErrorValues? _selectedQuantityErrorType;
 
-  final double _hintsFontSize = 18;
-  final double _formFontSize = 24;
 
   void _submitPickingError() {
     if (_selectedErrorType == null) {
@@ -46,18 +44,20 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return AlertDialog(
-      surfaceTintColor: Colors.black,
       shadowColor: Colors.blue,
       elevation: 10,
       constraints: BoxConstraints(
         minHeight: 800,
         maxHeight: 1000,
+        minWidth: 500,
+        maxWidth: 800,
       ),
       title: Text(
         "${widget.code} - ${widget.description}",
         textAlign: .center,
-        style: TextStyle(fontWeight: .bold),
       ),
       content: Form(
         child: Padding(
@@ -71,10 +71,9 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                   mainAxisAlignment: .center,
                   spacing: 16,
                   children: [
-                    Icon(Icons.list, size: 24, color: Colors.grey,),
+                    Icon(Icons.list, size: 24),
                     Text(
                       "Selecciona el tipo de error",
-                      style: TextStyle(fontSize: _hintsFontSize),
                     ),
                   ],
                 ),
@@ -126,14 +125,9 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                           password: false,
                           signed: false,
                         ),
-                        style: TextStyle(fontSize: _formFontSize),
                         decoration: InputDecoration(
                           hint: Text(
                             "Cantidad...",
-                            style: TextStyle(
-                              fontSize: _hintsFontSize,
-                              color: Colors.blueGrey,
-                            ),
                           ),
                         ),
                         maxLength: 10,
@@ -141,22 +135,14 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                     ],
                   ),
                 ),
-              SizedBox(
-                width: 800,
-                child: TextField(
-                  textAlign: .start,
-                  maxLength: 128,
-                  minLines: 1,
-                  maxLines: 3,
-                  style: TextStyle(fontSize: _formFontSize),
-                  decoration: InputDecoration(
-                    hint: Text(
-                      "Comentario Adicional",
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: _hintsFontSize,
-                      ),
-                    ),
+              TextField(
+                textAlign: .start,
+                maxLength: 128,
+                minLines: 1,
+                maxLines: 3,
+                decoration: InputDecoration(
+                  hint: Text(
+                    "Comentario Adicional",
                   ),
                 ),
               ),
@@ -178,10 +164,6 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                   Icon(Icons.file_upload_sharp, size: 32),
                   Text(
                     "Enviar",
-                    style: TextStyle(
-                      fontWeight: .bold,
-                      fontSize: _formFontSize,
-                    ),
                   ),
                 ],
               ),
@@ -189,7 +171,6 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
           ),
         ),
       ],
-      backgroundColor: Colors.blueGrey.shade800,
     );
   }
 }

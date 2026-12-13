@@ -26,6 +26,10 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
 
   @override
   Widget build(BuildContext context) {
+
+    final _textTheme = Theme.of(context).textTheme;
+    final _hintColor = Theme.of(context).hintColor;
+
     return Padding(
       padding: .directional(top: 32, bottom: 32),
       child: Column(
@@ -55,12 +59,12 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                       textCapitalization: TextCapitalization.characters,
                       controller: _textController,
                       textAlign: .center,
-                      style: TextStyle(fontSize: 32),
-                      decoration: const InputDecoration(
+                      style: _textTheme.headlineMedium,
+                      decoration: InputDecoration(
                         hintText: "DES1234;01/01/2027;ABCD1234",
-                        hintStyle: TextStyle(
-                          color: Color.fromARGB(200, 100, 100, 100),
-                        ),
+                        hintStyle: _textTheme.headlineSmall?.copyWith(
+                          color: _hintColor
+                        )
                       ),
                     ),
                   ),

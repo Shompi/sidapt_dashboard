@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
 
       theme: ThemeData(
         colorScheme: .fromSeed(
-          seedColor: Colors.lightBlue,
+          seedColor: Colors.blue,
           brightness: Brightness.dark,
         ),
       ),
@@ -35,7 +35,19 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _drawerSelectedIndex = 0;
-  String? _appBarTitle;
+
+  final List<CustomDrawerItem> _drawerItems = <CustomDrawerItem>[
+    CustomDrawerItem(
+      title: "Generador de QR",
+      icon: Icons.qr_code,
+      screen: MyCustomFormWithQr(),
+    ),
+    CustomDrawerItem(
+      title: "Revisión de Picking",
+      icon: Icons.list_alt,
+      screen: PickingScreen(),
+    ),
+  ];
 
   static const DrawerHeader sidaptDrawerHeader = DrawerHeader(
     padding: .all(0),
@@ -53,7 +65,6 @@ class _MyHomePageState extends State<MyHomePage> {
         Text(
           "Menú",
           textAlign: .center,
-          style: TextStyle(fontWeight: .bold, fontSize: 32),
         ),
       ],
     ),
@@ -62,16 +73,9 @@ class _MyHomePageState extends State<MyHomePage> {
   void _updateDrawerSelectedIndex(int index, String appBarTitle) {
     setState(() {
       _drawerSelectedIndex = index;
-      _appBarTitle = appBarTitle;
     });
-
     Navigator.pop(context);
   }
-
-  static const List<CustomDrawerItem> _drawerItems = <CustomDrawerItem>[
-    CustomDrawerItem(title: "Generador de QR", icon: Icons.qr_code, screen: MyCustomFormWithQr()),
-    CustomDrawerItem(title: "Revisión de Picking", icon: Icons.list_alt, screen: PickingScreen()),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -84,8 +88,10 @@ class _MyHomePageState extends State<MyHomePage> {
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
         title: Text(
-          _appBarTitle ?? "Dashboard",
-          style: TextStyle(fontWeight: .bold),
+          _drawerItems[_drawerSelectedIndex].title,
+          style: TextStyle(
+            fontWeight: .bold
+          ),
         ),
       ),
       drawer: Drawer(
@@ -94,11 +100,11 @@ class _MyHomePageState extends State<MyHomePage> {
             sidaptDrawerHeader,
             for (int i = 0; i < _drawerItems.length; i++)
               ListTile(
+                selected: i == _drawerSelectedIndex,
                 leading: Icon(_drawerItems[i].icon),
                 title: Text(
                   _drawerItems[i].title,
                   textAlign: .start,
-                  style: TextStyle(fontSize: 20, fontWeight: .bold),
                 ),
                 onTap: () =>
                     _updateDrawerSelectedIndex(i, _drawerItems[i].title),
@@ -106,13 +112,17 @@ class _MyHomePageState extends State<MyHomePage> {
           ],
         ),
       ),
-      body: Center(child: _drawerItems[_drawerSelectedIndex].screen),
+      body: _drawerItems[_drawerSelectedIndex].screen,
     );
   }
 }
 
 class CustomDrawerItem {
-  const new({required this.title, required this.icon, required this.screen});
+  const CustomDrawerItem({
+    required this.title,
+    required this.icon,
+    required this.screen,
+  });
 
   final String title;
   final IconData icon;

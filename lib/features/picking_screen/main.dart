@@ -60,44 +60,31 @@ class _PickingScreenState extends State<PickingScreen> {
     super.dispose();
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
+    final hintColor = Theme.of(context).hintColor;
+
     if (_loading) return const Center(child: CircularProgressIndicator());
 
     if (_error != null) {
-      return Center(
-        child: Text(
-          _error!,
-          style: TextStyle(
-            fontSize: 64,
-            fontWeight: .bold,
-            color: Colors.blueGrey,
-          ),
-        ),
-      );
+      return Center(child: Text(_error!));
     }
 
     if (_items == null) {
-      return const Center(
+      return Center(
         child: Text(
           "Comienza buscando un Picking...",
-          style: TextStyle(
-            fontWeight: .bold,
-            fontSize: 64,
-            color: Colors.blueGrey,
-          ),
+          style: textTheme.displayLarge?.copyWith(color: hintColor),
         ),
       );
     }
 
     if (_items!.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
           "La API no devolvió resultados.",
-          style: TextStyle(
-            fontWeight: .bold,
-            fontSize: 64,
-            color: Colors.blueGrey,
-          ),
+          style: textTheme.displayMedium?.copyWith(color: hintColor),
         ),
       );
     }
@@ -116,8 +103,6 @@ class _PickingScreenState extends State<PickingScreen> {
           final item = _items![i];
 
           return Row(
-            mainAxisSize: .min,
-            mainAxisAlignment: .center,
             children: [
               Expanded(
                 child: Card(
@@ -139,45 +124,37 @@ class _PickingScreenState extends State<PickingScreen> {
                       ),
                     ),
                     child: ListTile(
-                      contentPadding: .symmetric(horizontal: 24),
+                      contentPadding: .symmetric(horizontal: 24, vertical: 8),
                       tileColor: i % 2 == 0
                           ? const Color.fromARGB(17, 33, 149, 243)
                           : const Color.fromARGB(17, 76, 175, 79),
                       title: Row(
-                        spacing: 0,
+                        mainAxisAlignment: .start,
+                        spacing: 8,
                         children: [
                           SizedBox(
-                            width: 40,
+                            width: 30,
                             child: Text(
                               (i + 1).toString(),
-                              textAlign: .end,
-                              style: TextStyle(fontSize: 28),
+                              textAlign: .justify,
+                              style: textTheme.titleLarge,
+                            ),
+                          ),
+                          SizedBox(
+                            width: 100,
+                            child: Text(
+                              item.codigo,
+                              textAlign: .start,
+                              style: textTheme.titleMedium?.copyWith(
+                                color: colors.onSurfaceVariant,
+                                fontWeight: .bold,
+                              ),
                             ),
                           ),
                           Flexible(
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: RichText(
-                                text: TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: item.codigo,
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                        color: Colors.blueGrey,
-                                      ),
-                                    ),
-                                    TextSpan(text: " "),
-                                    TextSpan(
-                                      text: item.descripcion,
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                        fontWeight: .bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
+                            child: Text(
+                              item.descripcion,
+                              style: textTheme.bodyLarge,
                             ),
                           ),
                         ],
@@ -189,12 +166,16 @@ class _PickingScreenState extends State<PickingScreen> {
                         children: [
                           Text(
                             "P: ${item.pickeado}",
-                            style: TextStyle(fontWeight: .normal, fontSize: 24),
+                            style: textTheme.bodyLarge?.copyWith(
+                              fontWeight: .bold,
+                            ),
                           ),
                           VerticalDivider(),
                           Text(
                             "T: ${item.cantidadTotal}",
-                            style: TextStyle(fontWeight: .normal, fontSize: 24),
+                            style: textTheme.bodyLarge?.copyWith(
+                              fontWeight: .bold,
+                            ),
                           ),
                         ],
                       ),
@@ -220,6 +201,9 @@ class _PickingScreenState extends State<PickingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final _hintColor = Theme.of(context).hintColor;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.only(
@@ -244,7 +228,10 @@ class _PickingScreenState extends State<PickingScreen> {
                       child: TextField(
                         controller: _pickingSearchTextController,
                         maxLength: 10,
-                        style: TextStyle(fontWeight: .bold, fontSize: 24),
+                        style: textTheme.bodyLarge?.copyWith(
+                          fontWeight: .bold,
+                          fontSize: 24,
+                        ),
                         onSubmitted: (value) => _getPickingInformation(value),
                         keyboardType: .numberWithOptions(
                           decimal: false,
@@ -253,7 +240,10 @@ class _PickingScreenState extends State<PickingScreen> {
                         ),
                         decoration: InputDecoration(
                           hintText: "N° de Picking",
-                          hintStyle: TextStyle(color: Colors.blueGrey),
+                          hintStyle: textTheme.bodyLarge?.copyWith(
+                            fontWeight: .bold,
+                            color: _hintColor,
+                          ),
                         ),
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
@@ -267,16 +257,13 @@ class _PickingScreenState extends State<PickingScreen> {
                     if (_items != null)
                       Text(
                         _items?[0].responsable ?? "",
-                        style: TextStyle(fontSize: 32, fontWeight: .bold),
+                        style: textTheme.displayMedium?.copyWith(
+                          fontWeight: .bold
+                        ),
                       ),
                     SelectableText(
-                      "PICKING ${_items?[0].listaPicking ?? "-"}",
-                      selectionColor: Colors.blueGrey.shade800,
-                      style: TextStyle(
-                        fontWeight: .bold,
-                        fontSize: 24,
-                        color: Colors.blueGrey,
-                      ),
+                      _items?[0].listaPicking.toString() ?? "-",
+                      style: textTheme.headlineMedium,
                     ),
                   ],
                 ),
@@ -288,15 +275,11 @@ class _PickingScreenState extends State<PickingScreen> {
                 child: Text(
                   _items![0].cliente,
                   textAlign: .start,
-                  style: TextStyle(
-                    fontWeight: .bold,
-                    fontSize: 32,
-                    color: Colors.white70,
-                  ),
+                  style: textTheme.displaySmall,
                 ),
               ),
             const SizedBox(height: 16),
-            Expanded(child: _buildBody()),
+            Expanded(child: _buildBody(context)),
           ],
         ),
       ),
