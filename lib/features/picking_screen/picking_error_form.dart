@@ -35,7 +35,6 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
   PickingErrorEnum? _selectedErrorType;
   RadioGroupPickingErrorValues? _selectedQuantityErrorType;
 
-
   void _submitPickingError() {
     if (_selectedErrorType == null) {
       return log("Selected option in Dropdown $_selectedErrorType");
@@ -55,10 +54,7 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
         minWidth: 500,
         maxWidth: 800,
       ),
-      title: Text(
-        "${widget.code} - ${widget.description}",
-        textAlign: .center,
-      ),
+      title: Text("${widget.code} - ${widget.description}", textAlign: .center),
       content: Form(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
@@ -72,9 +68,7 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                   spacing: 16,
                   children: [
                     Icon(Icons.list, size: 24),
-                    Text(
-                      "Selecciona el tipo de error",
-                    ),
+                    Text("Selecciona el tipo de error"),
                   ],
                 ),
                 items: PickingErrorEnum.values
@@ -125,11 +119,7 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                           password: false,
                           signed: false,
                         ),
-                        decoration: InputDecoration(
-                          hint: Text(
-                            "Cantidad...",
-                          ),
-                        ),
+                        decoration: InputDecoration(hint: Text("Cantidad...")),
                         maxLength: 10,
                       ),
                     ],
@@ -140,34 +130,29 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                 maxLength: 128,
                 minLines: 1,
                 maxLines: 3,
-                decoration: InputDecoration(
-                  hint: Text(
-                    "Comentario Adicional",
-                  ),
-                ),
+                decoration: InputDecoration(hint: Text("Comentario Adicional")),
               ),
             ],
           ),
         ),
       ),
       actions: [
-        Center(
-          child: FilledButton(
-            onPressed: () => _submitPickingError(),
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                spacing: 16,
-                mainAxisAlignment: .center,
-                mainAxisSize: .min,
-                children: [
-                  Icon(Icons.file_upload_sharp, size: 32),
-                  Text(
-                    "Enviar",
-                  ),
-                ],
-              ),
+        Align(
+          alignment: .center,
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(
+              padding: EdgeInsets.fromLTRB(16, 12, 16, 12),
+              iconSize: 28,
+              textStyle: textTheme.headlineSmall?.copyWith(
+                fontWeight: .bold,
+                fontSize: 24,
+              )
             ),
+            onPressed: () {
+              print("Button pressed");
+            },
+            label: Text("Enviar"),
+            icon: Icon(Icons.send),
           ),
         ),
       ],

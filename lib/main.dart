@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sidapt_etiquetas/features/picking_screen/main.dart';
 import 'package:sidapt_etiquetas/features/qr_screen/main.dart';
+import 'package:sidapt_etiquetas/features/tests/main.dart';
 
 void main() {
   runApp(const MyApp());
@@ -47,6 +48,11 @@ class _MyHomePageState extends State<MyHomePage> {
       icon: Icons.list_alt,
       screen: PickingScreen(),
     ),
+    CustomDrawerItem(
+      title: "Pruebas",
+      icon: Icons.emoji_objects_outlined,
+      screen: TestScreen(),
+    ),
   ];
 
   static const DrawerHeader sidaptDrawerHeader = DrawerHeader(
@@ -62,10 +68,7 @@ class _MyHomePageState extends State<MyHomePage> {
           height: 80,
           child: Image(image: AssetImage("./lib/images/logo.png")),
         ),
-        Text(
-          "Menú",
-          textAlign: .center,
-        ),
+        Text("Menú", textAlign: .center),
       ],
     ),
   );
@@ -79,6 +82,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
       appBar: AppBar(
         // TRY THIS: Try changing the color here to a specific color (to
@@ -89,26 +94,37 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(
           _drawerItems[_drawerSelectedIndex].title,
-          style: TextStyle(
-            fontWeight: .bold
-          ),
+          style: TextStyle(fontWeight: .bold),
         ),
       ),
       drawer: Drawer(
-        child: ListView(
+        child: Column(
+          mainAxisSize: .min,
           children: [
-            sidaptDrawerHeader,
-            for (int i = 0; i < _drawerItems.length; i++)
-              ListTile(
-                selected: i == _drawerSelectedIndex,
-                leading: Icon(_drawerItems[i].icon),
-                title: Text(
-                  _drawerItems[i].title,
-                  textAlign: .start,
-                ),
-                onTap: () =>
-                    _updateDrawerSelectedIndex(i, _drawerItems[i].title),
+            Expanded(
+              child: ListView(
+                children: [
+                  sidaptDrawerHeader,
+                  for (int i = 0; i < _drawerItems.length; i++)
+                    ListTile(
+                      selected: i == _drawerSelectedIndex,
+                      leading: Icon(_drawerItems[i].icon),
+                      title: Text(_drawerItems[i].title, textAlign: .start),
+                      onTap: () =>
+                          _updateDrawerSelectedIndex(i, _drawerItems[i].title),
+                    ),
+                ],
               ),
+            ),
+            SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(8, 0, 8, 32),
+                child: Text("Copyright Shompiflen 2026", style: textTheme.bodyLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.secondary,
+                  
+                )),
+              ),
+            ),
           ],
         ),
       ),

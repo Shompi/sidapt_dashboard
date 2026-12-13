@@ -203,6 +203,7 @@ class _PickingScreenState extends State<PickingScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final hintColor = Theme.of(context).hintColor;
+    final primaryTextColor = Theme.of(context).colorScheme.onPrimaryContainer;
 
     return Center(
       child: Padding(
@@ -258,12 +259,12 @@ class _PickingScreenState extends State<PickingScreen> {
                       Text(
                         _items?[0].responsable ?? "",
                         style: textTheme.displayMedium?.copyWith(
-                          fontWeight: .bold
+                          fontWeight: .bold,
                         ),
                       ),
                     SelectableText(
                       _items?[0].listaPicking.toString() ?? "-",
-                      style: textTheme.headlineMedium,
+                      style: textTheme.headlineMedium
                     ),
                   ],
                 ),
