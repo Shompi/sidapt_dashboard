@@ -47,6 +47,13 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      surfaceTintColor: Colors.black,
+      shadowColor: Colors.blue,
+      elevation: 10,
+      constraints: BoxConstraints(
+        minHeight: 800,
+        maxHeight: 1000,
+      ),
       title: Text(
         "${widget.code} - ${widget.description}",
         textAlign: .center,
@@ -60,9 +67,16 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
             children: [
               DropdownButtonFormField<PickingErrorEnum>(
                 enabled: true,
-                hint: Text(
-                  "Selecciona el tipo de error",
-                  style: TextStyle(fontSize: _hintsFontSize),
+                hint: Row(
+                  mainAxisAlignment: .center,
+                  spacing: 16,
+                  children: [
+                    Icon(Icons.list, size: 24, color: Colors.grey,),
+                    Text(
+                      "Selecciona el tipo de error",
+                      style: TextStyle(fontSize: _hintsFontSize),
+                    ),
+                  ],
                 ),
                 items: PickingErrorEnum.values
                     .map(
@@ -85,6 +99,7 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                     });
                   },
                   child: Column(
+                    spacing: 32,
                     children: [
                       Row(
                         children: [
@@ -138,7 +153,7 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                     hint: Text(
                       "Comentario Adicional",
                       style: TextStyle(
-                        color: Colors.blueGrey,
+                        color: Colors.grey,
                         fontSize: _hintsFontSize,
                       ),
                     ),
