@@ -68,7 +68,12 @@ class _PickingScreenState extends State<PickingScreen> {
     if (_loading) return const Center(child: CircularProgressIndicator());
 
     if (_error != null) {
-      return Center(child: Text(_error!));
+      return Center(
+        child: Text(
+          _error!,
+          style: textTheme.displayLarge?.copyWith(color: colors.error),
+        ),
+      );
     }
 
     if (_items == null) {
@@ -264,7 +269,7 @@ class _PickingScreenState extends State<PickingScreen> {
                       ),
                     SelectableText(
                       _items?[0].listaPicking.toString() ?? "-",
-                      style: textTheme.headlineMedium
+                      style: textTheme.headlineMedium,
                     ),
                   ],
                 ),

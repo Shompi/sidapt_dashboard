@@ -128,7 +128,10 @@ class _MyHomePageState extends State<MyHomePage> {
           ],
         ),
       ),
-      body: _drawerItems[_drawerSelectedIndex].screen,
+      body: IndexedStack(
+        index: _drawerSelectedIndex,
+        children: _drawerItems.map((item) => item.screen).toList(),
+      ),
     );
   }
 }
