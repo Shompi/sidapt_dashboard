@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sidapt_etiquetas/features/picking_screen/main.dart';
-import 'package:sidapt_etiquetas/features/qr_screen/main.dart';
-import 'package:sidapt_etiquetas/features/tests/main.dart';
+import 'package:sidapt_dashboard/features/picking_screen/main.dart';
+import 'package:sidapt_dashboard/features/qr_screen/main.dart';
+import 'package:sidapt_dashboard/features/tests/main.dart';
 
 void main() {
   runApp(const MyApp());

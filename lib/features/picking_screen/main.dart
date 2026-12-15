@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sidapt_etiquetas/features/picking_screen/api_helper.dart';
-import 'package:sidapt_etiquetas/features/picking_screen/picking_error_form.dart';
+import 'package:sidapt_dashboard/features/picking_screen/api_helper.dart';
+import 'package:sidapt_dashboard/features/picking_screen/picking_error_form.dart';
 
 class PickingScreen extends StatefulWidget {
   const new({super.key});

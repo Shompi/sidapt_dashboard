@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sidapt_etiquetas/features/qr_screen/qr_code.dart';
+import 'package:sidapt_dashboard/features/qr_screen/qr_code.dart';
 
 class MyCustomFormWithQr extends StatefulWidget {
   const MyCustomFormWithQr({super.key});
