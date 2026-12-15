@@ -12,7 +12,6 @@ class QrCodeGenerator extends StatefulWidget {
 }
 
 class _QrCodeGeneratorState extends State<QrCodeGenerator> {
-
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -24,11 +23,11 @@ class _QrCodeGeneratorState extends State<QrCodeGenerator> {
         decoration: const PrettyQrDecoration(
           background: Colors.white,
           quietZone: PrettyQrModulesQuietZone(4),
-          image: PrettyQrDecorationImage(image: AssetImage("./lib/images/logo.png")),
-          shape: PrettyQrSquaresSymbol(
-            color: Colors.black,
-          )
-        )
+          image: PrettyQrDecorationImage(
+            image: AssetImage("./lib/images/logo.png"),
+          ),
+          shape: PrettyQrSquaresSymbol(color: Colors.black),
+        ),
       ),
     );
   }
