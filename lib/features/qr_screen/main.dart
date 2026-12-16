@@ -44,7 +44,7 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
     final hintColor = Theme.of(context).hintColor;
 
     return Padding(
-      padding: .directional(top: 32, bottom: 32),
+      padding: .directional(top: 32, bottom: 64),
       child: Column(
         crossAxisAlignment: .center,
         mainAxisAlignment: .spaceBetween,
@@ -60,13 +60,14 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
             ],
           ),
           Column(
-            spacing: 32,
+            spacing: 16,
             children: [
               Container(
                 constraints: BoxConstraints(
                   maxWidth: 1200,
                   maxHeight: 200,
-                  minWidth: 120,
+                  minWidth: 800,
+                  minHeight: 100,
                 ),
                 decoration: BoxDecoration(
                   border: Border(
@@ -78,11 +79,11 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                   ),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.all(16),
+                  padding: EdgeInsets.all(12),
                   child: _foundProduct == null
                       ? Text(
                           "Producto no encontrado.",
-                          style: textTheme.titleLarge,
+                          style: textTheme.headlineMedium,
                         )
                       : Column(
                           mainAxisAlignment: .spaceEvenly,
