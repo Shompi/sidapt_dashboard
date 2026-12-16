@@ -1,56 +1,57 @@
-class ArticleIndexLoader {
+import 'dart:collection';
 
+import 'package:csv/csv.dart';
+import 'package:flutter/services.dart';
+
+class ArticleIndexLoader {
   ArticleIndexLoader._();
 
-  
+  static Future<SplayTreeMap<String, Product>> buildProductMap() async {
+    final decoder = Csv(fieldDelimiter: ':');
 
+    final csvData = await rootBundle.loadString(
+      "lib/resources/article_index.csv",
+    );
+
+    final rows = decoder.decodeWithHeaders(csvData);
+    SplayTreeMap<String, Product> _productMap = SplayTreeMap();
+
+    final _products = rows.map((row) => Product.fromRow(row)).toList();
+
+    for (var product in _products) {
+      _productMap[product.codigo] = product;
+    }
+
+    return _productMap;
+  }
 }
 
 class Product {
   const Product(
     this.codigo,
     this.descripcion,
-    this.nombre_extranjero,
-    this.codigo_proveedor,
+    this.sku_proveedor,
     this.nombre_proveedor,
-    this.grupo_sistema,
-    this.familia,
-    this.formato_compra,
-    this.um_compra,
-    this.expiracion,
-    this.status_convenio,
   );
 
   final String codigo;
   final String descripcion;
-  final String? nombre_extranjero;
-  final String? codigo_proveedor;
+  final String? sku_proveedor;
   final String? nombre_proveedor;
-  final String? grupo_sistema;
-  final String? familia;
-  final String? formato_compra;
-  final String? um_compra;
-  final String? expiracion;
-  final String? status_convenio;
 
-  factory Product.fromRow(Map<String, dynamic> row) {
-    String? text(String key) {
-      final value = row[key]?.toString().trim();
+  factory Product.fromRow(CsvRow row) {
+    
+    String? cell(int index) {
+      if (index >= row.length) return null;
+      final value = row[index]?.toString().trim();
       return (value == null || value.isEmpty) ? null : value;
     }
 
     return Product(
-      text('codigo')?.toUpperCase() ?? '',
-      text('descripcion') ?? '',
-      text('nombre_extranjero'),
-      text('codigo_proveedor'),
-      text('nombre_proveedor'),
-      text('grupo_sistema'),
-      text('familia'),
-      text('formato_compra'),
-      text('um_compra'),
-      text('expiracion'),
-      text('status_convenio'),
+      cell(0)?.toUpperCase() ?? '',
+      cell(1) ?? 'Código sin descripción.',
+      cell(2),
+      cell(3),
     );
   }
 }

@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sidapt_dashboard/features/qr_screen/article_index_loader.dart';
 import 'package:sidapt_dashboard/features/qr_screen/qr_code.dart';
 
 class MyCustomFormWithQr extends StatefulWidget {
   const MyCustomFormWithQr({super.key});
+
 
   @override
   State<MyCustomFormWithQr> createState() => _MyCustomFormWithQrState();
@@ -24,9 +26,12 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
     });
   }
 
+  Product? searchProduct(String search) {
+
+  }
+
   @override
   Widget build(BuildContext context) {
-
     final textTheme = Theme.of(context).textTheme;
     final hintColor = Theme.of(context).hintColor;
 
@@ -63,8 +68,8 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                       decoration: InputDecoration(
                         hintText: "DES1234;01/01/2027;ABCD1234",
                         hintStyle: textTheme.headlineSmall?.copyWith(
-                          color: hintColor
-                        )
+                          color: hintColor,
+                        ),
                       ),
                     ),
                   ),
