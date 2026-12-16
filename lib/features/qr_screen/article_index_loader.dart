@@ -21,6 +21,7 @@ class ArticleIndexLoader {
 
       if (values.length < 4) {
         print("Malformed Row");
+        print("$codigo $descripcion $sku_proveedor $nombre_proveedor");
         return null;
       }
 

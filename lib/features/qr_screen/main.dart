@@ -24,8 +24,6 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
 
     ArticleIndexLoader.buildProductMap().then((map) {
       if (!mounted) return;
-      print("Article Map Loaded with ${map.length} entries");
-      print("First Entry: ${map.firstKey()}");
       setState(() => _productIndex = map);
     });
   }
@@ -63,10 +61,9 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
             spacing: 16,
             children: [
               Container(
+                width: 1000,
                 constraints: BoxConstraints(
-                  maxWidth: 1200,
                   maxHeight: 200,
-                  minWidth: 800,
                   minHeight: 100,
                 ),
                 decoration: BoxDecoration(
@@ -83,7 +80,7 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                   child: _foundProduct == null
                       ? Column(
                         mainAxisSize: .min,
-                        crossAxisAlignment: .start,
+                        crossAxisAlignment: .center,
                         mainAxisAlignment: .center,
                         children: [
                           Text(
