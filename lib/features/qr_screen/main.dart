@@ -81,10 +81,17 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                 child: Padding(
                   padding: EdgeInsets.all(12),
                   child: _foundProduct == null
-                      ? Text(
-                          "Producto no encontrado.",
-                          style: textTheme.headlineMedium,
-                        )
+                      ? Column(
+                        mainAxisSize: .min,
+                        crossAxisAlignment: .start,
+                        mainAxisAlignment: .center,
+                        children: [
+                          Text(
+                              "Producto no encontrado.",
+                              style: textTheme.headlineSmall,
+                            ),
+                        ],
+                      )
                       : Column(
                         mainAxisSize: .min,
                           mainAxisAlignment: .center,
