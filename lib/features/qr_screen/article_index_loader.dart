@@ -1,4 +1,5 @@
 import 'dart:collection';
+
 import 'package:flutter/services.dart';
 
 class ArticleIndexLoader {
@@ -13,24 +14,27 @@ class ArticleIndexLoader {
 
     final List<Product?> products = rows.map((item) {
       final values = item.split(":").toList();
+      String codigo = "N/A";
+      String descripcion = "N/A";
+      String sku_proveedor = "N/A";
+      String nombre_proveedor = "N/A";
 
       if (values.length < 4) {
         print("Malformed Row");
         return null;
       }
 
-      if (values[0].isEmpty) return null;
-      if (values[1].isEmpty) return null;
-      if (values[2].isEmpty) return null;
-      if (values[3].isEmpty) return null;
+      if (values[0].isNotEmpty) codigo = values[0];
+      if (values[1].isNotEmpty) descripcion = values[1];
+      if (values[2].isNotEmpty) sku_proveedor = values[2];
+      if (values[3].isNotEmpty) nombre_proveedor = values[3];
 
-      return Product(values[0], values[1], values[2], values[3]);
+      return Product(codigo, descripcion, sku_proveedor, nombre_proveedor);
     }).toList();
 
     SplayTreeMap<String, Product> _productMap = SplayTreeMap();
 
     for (var product in products) {
-
       if (product == null) continue;
 
       _productMap[product.codigo] = product;
@@ -50,6 +54,6 @@ class Product {
 
   final String codigo;
   final String descripcion;
-  final String? sku_proveedor;
-  final String? nombre_proveedor;
+  final String sku_proveedor;
+  final String nombre_proveedor;
 }
