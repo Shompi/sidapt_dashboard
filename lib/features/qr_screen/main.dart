@@ -1,10 +1,11 @@
+import 'dart:collection';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:sidapt_dashboard/features/qr_screen/article_index_loader.dart';
 import 'package:sidapt_dashboard/features/qr_screen/qr_code.dart';
 
 class MyCustomFormWithQr extends StatefulWidget {
   const MyCustomFormWithQr({super.key});
-
 
   @override
   State<MyCustomFormWithQr> createState() => _MyCustomFormWithQrState();
@@ -13,21 +14,27 @@ class MyCustomFormWithQr extends StatefulWidget {
 class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
   String _qrData = "";
   final TextEditingController _textController = TextEditingController();
+  SplayTreeMap<String, Product>? _productIndex;
+  Product? _foundProduct;
 
   @override
   void initState() {
     super.initState();
     _textController.text = _qrData;
+
+    ArticleIndexLoader.buildProductMap().then((map) {
+      if (!mounted) return;
+      print("Article Map Loaded with ${map.length} entries");
+      print("First Entry: ${map.firstKey()}");
+      setState(() => _productIndex = map);
+    });
   }
 
   void logFormChange(String d) {
     setState(() {
       _qrData = d;
+      _foundProduct = _productIndex?[d.split(";").first.toString().trim().toUpperCase()];
     });
-  }
-
-  Product? searchProduct(String search) {
-
   }
 
   @override
@@ -54,6 +61,40 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
           Column(
             spacing: 32,
             children: [
+              Container(
+                constraints: BoxConstraints(maxWidth: 800, maxHeight: 200),
+                decoration: BoxDecoration(
+                  border: Border(
+                    left: BorderSide(
+                      color: Colors.blue,
+                      width: 5,
+                      style: BorderStyle.solid,
+                    ),
+                  ),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(16),
+                  child: _foundProduct == null
+                      ? Text("Producto no encontrado.", style: textTheme.titleLarge)
+                      : Column(
+                        mainAxisAlignment: .spaceEvenly,
+                        crossAxisAlignment: .start,
+                          spacing: 2,
+                          children: [
+                            Text(_foundProduct?.codigo ?? "Sin Codigo", style: textTheme.headlineSmall?.copyWith(
+                              fontWeight: .bold
+                            ),),
+                            Text(
+                              _foundProduct?.descripcion ?? "Sin Descripción", style: textTheme.headlineSmall,
+                            ),
+                            Text(_foundProduct?.nombre_proveedor ?? "Sin proveedor.",
+                                  style: textTheme.bodyMedium?.copyWith(fontWeight: .bold),
+                            ),
+                            Text("SKU ${_foundProduct?.sku_proveedor ?? "Sin SKU"}", style: textTheme.bodyMedium,),
+                          ],
+                        ),
+                ),
+              ),
               Form(
                 child: Padding(
                   padding: .directional(start: 32),

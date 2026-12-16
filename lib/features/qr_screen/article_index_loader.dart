@@ -1,24 +1,38 @@
 import 'dart:collection';
-
-import 'package:csv/csv.dart';
 import 'package:flutter/services.dart';
 
 class ArticleIndexLoader {
   ArticleIndexLoader._();
 
   static Future<SplayTreeMap<String, Product>> buildProductMap() async {
-    final decoder = Csv(fieldDelimiter: ':');
-
-    final csvData = await rootBundle.loadString(
+    final articlesString = await rootBundle.loadString(
       "lib/resources/article_index.csv",
     );
 
-    final rows = decoder.decodeWithHeaders(csvData);
+    final rows = articlesString.split("\n").skip(1).toList();
+
+    final List<Product?> products = rows.map((item) {
+      final values = item.split(":").toList();
+
+      if (values.length < 4) {
+        print("Malformed Row");
+        return null;
+      }
+
+      if (values[0].isEmpty) return null;
+      if (values[1].isEmpty) return null;
+      if (values[2].isEmpty) return null;
+      if (values[3].isEmpty) return null;
+
+      return Product(values[0], values[1], values[2], values[3]);
+    }).toList();
+
     SplayTreeMap<String, Product> _productMap = SplayTreeMap();
 
-    final _products = rows.map((row) => Product.fromRow(row)).toList();
+    for (var product in products) {
 
-    for (var product in _products) {
+      if (product == null) continue;
+
       _productMap[product.codigo] = product;
     }
 
@@ -38,20 +52,4 @@ class Product {
   final String descripcion;
   final String? sku_proveedor;
   final String? nombre_proveedor;
-
-  factory Product.fromRow(CsvRow row) {
-    
-    String? cell(int index) {
-      if (index >= row.length) return null;
-      final value = row[index]?.toString().trim();
-      return (value == null || value.isEmpty) ? null : value;
-    }
-
-    return Product(
-      cell(0)?.toUpperCase() ?? '',
-      cell(1) ?? 'Código sin descripción.',
-      cell(2),
-      cell(3),
-    );
-  }
 }

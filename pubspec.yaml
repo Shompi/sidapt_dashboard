@@ -37,8 +37,6 @@ dependencies:
   cupertino_icons: ^1.0.8
   pretty_qr_code: ^3.6.0
   http: ^1.6.0
-  csv: ^8.1.0
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
