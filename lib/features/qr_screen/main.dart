@@ -86,9 +86,10 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                           style: textTheme.headlineMedium,
                         )
                       : Column(
-                          mainAxisAlignment: .spaceEvenly,
+                        mainAxisSize: .min,
+                          mainAxisAlignment: .center,
                           crossAxisAlignment: .start,
-                          spacing: 2,
+                          spacing: 8,
                           children: [
                             Text(
                               _foundProduct?.codigo ?? "Sin Codigo",
