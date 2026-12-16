@@ -33,7 +33,8 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
   void logFormChange(String d) {
     setState(() {
       _qrData = d;
-      _foundProduct = _productIndex?[d.split(";").first.toString().trim().toUpperCase()];
+      _foundProduct =
+          _productIndex?[d.split(";").first.toString().trim().toUpperCase()];
     });
   }
 
@@ -62,7 +63,11 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
             spacing: 32,
             children: [
               Container(
-                constraints: BoxConstraints(maxWidth: 800, maxHeight: 200),
+                constraints: BoxConstraints(
+                  maxWidth: 1200,
+                  maxHeight: 200,
+                  minWidth: 120,
+                ),
                 decoration: BoxDecoration(
                   border: Border(
                     left: BorderSide(
@@ -75,22 +80,36 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                 child: Padding(
                   padding: EdgeInsets.all(16),
                   child: _foundProduct == null
-                      ? Text("Producto no encontrado.", style: textTheme.titleLarge)
+                      ? Text(
+                          "Producto no encontrado.",
+                          style: textTheme.titleLarge,
+                        )
                       : Column(
-                        mainAxisAlignment: .spaceEvenly,
-                        crossAxisAlignment: .start,
+                          mainAxisAlignment: .spaceEvenly,
+                          crossAxisAlignment: .start,
                           spacing: 2,
                           children: [
-                            Text(_foundProduct?.codigo ?? "Sin Codigo", style: textTheme.headlineSmall?.copyWith(
-                              fontWeight: .bold
-                            ),),
                             Text(
-                              _foundProduct?.descripcion ?? "Sin Descripción", style: textTheme.headlineSmall,
+                              _foundProduct?.codigo ?? "Sin Codigo",
+                              style: textTheme.headlineSmall?.copyWith(
+                                fontWeight: .bold,
+                              ),
                             ),
-                            Text(_foundProduct?.nombre_proveedor ?? "Sin proveedor.",
-                                  style: textTheme.bodyMedium?.copyWith(fontWeight: .bold),
+                            Text(
+                              _foundProduct?.descripcion ?? "Sin Descripción",
+                              style: textTheme.headlineSmall,
                             ),
-                            Text("SKU ${_foundProduct?.sku_proveedor ?? "Sin SKU"}", style: textTheme.bodyMedium,),
+                            Text(
+                              _foundProduct?.nombre_proveedor ??
+                                  "Sin proveedor.",
+                              style: textTheme.bodyMedium?.copyWith(
+                                fontWeight: .bold,
+                              ),
+                            ),
+                            Text(
+                              "SKU ${_foundProduct?.sku_proveedor ?? "Sin SKU"}",
+                              style: textTheme.bodyMedium,
+                            ),
                           ],
                         ),
                 ),
