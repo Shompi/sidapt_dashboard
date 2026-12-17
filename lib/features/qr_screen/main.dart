@@ -45,8 +45,8 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
       padding: .directional(top: 32, bottom: 64),
       child: Column(
         crossAxisAlignment: .center,
-        mainAxisAlignment: .spaceBetween,
-        spacing: 64,
+        mainAxisAlignment: .start,
+        spacing: 32,
         children: [
           Row(
             crossAxisAlignment: .center,
@@ -57,69 +57,66 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
               Icon(Icons.arrow_left, size: 200, color: Colors.blue.shade600),
             ],
           ),
+          Container(
+            width: 1000,
+            constraints: BoxConstraints(maxHeight: 200, minHeight: 100),
+            decoration: BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: Colors.blue,
+                  width: 5,
+                  style: BorderStyle.solid,
+                ),
+              ),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(12),
+              child: _foundProduct == null
+                  ? Column(
+                      mainAxisSize: .min,
+                      crossAxisAlignment: .center,
+                      mainAxisAlignment: .center,
+                      children: [
+                        Text(
+                          "Producto no encontrado.",
+                          style: textTheme.headlineSmall,
+                        ),
+                      ],
+                    )
+                  : Column(
+                      mainAxisSize: .min,
+                      mainAxisAlignment: .center,
+                      crossAxisAlignment: .start,
+                      spacing: 8,
+                      children: [
+                        Text(
+                          _foundProduct?.codigo ?? "Sin Codigo",
+                          style: textTheme.headlineSmall?.copyWith(
+                            fontWeight: .bold,
+                          ),
+                        ),
+                        Text(
+                          _foundProduct?.descripcion ?? "Sin Descripción",
+                          style: textTheme.headlineSmall,
+                        ),
+                        Text(
+                          _foundProduct?.nombre_proveedor ?? "Sin proveedor.",
+                          style: textTheme.bodyMedium?.copyWith(
+                            fontWeight: .bold,
+                          ),
+                        ),
+                        Text(
+                          "SKU ${_foundProduct?.sku_proveedor ?? "Sin SKU"}",
+                          style: textTheme.bodyMedium,
+                        ),
+                      ],
+                    ),
+            ),
+          ),
+          Spacer(),
           Column(
             spacing: 16,
             children: [
-              Container(
-                width: 1000,
-                constraints: BoxConstraints(
-                  maxHeight: 200,
-                  minHeight: 100,
-                ),
-                decoration: BoxDecoration(
-                  border: Border(
-                    left: BorderSide(
-                      color: Colors.blue,
-                      width: 5,
-                      style: BorderStyle.solid,
-                    ),
-                  ),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.all(12),
-                  child: _foundProduct == null
-                      ? Column(
-                        mainAxisSize: .min,
-                        crossAxisAlignment: .center,
-                        mainAxisAlignment: .center,
-                        children: [
-                          Text(
-                              "Producto no encontrado.",
-                              style: textTheme.headlineSmall,
-                            ),
-                        ],
-                      )
-                      : Column(
-                        mainAxisSize: .min,
-                          mainAxisAlignment: .center,
-                          crossAxisAlignment: .start,
-                          spacing: 8,
-                          children: [
-                            Text(
-                              _foundProduct?.codigo ?? "Sin Codigo",
-                              style: textTheme.headlineSmall?.copyWith(
-                                fontWeight: .bold,
-                              ),
-                            ),
-                            Text(
-                              _foundProduct?.descripcion ?? "Sin Descripción",
-                              style: textTheme.headlineSmall,
-                            ),
-                            Text(
-                              _foundProduct?.nombre_proveedor ??
-                                  "Sin proveedor.",
-                              style: textTheme.bodyMedium?.copyWith(
-                                fontWeight: .bold,
-                              ),
-                            ),
-                            Text(
-                              "SKU ${_foundProduct?.sku_proveedor ?? "Sin SKU"}",
-                              style: textTheme.bodyMedium,
-                            ),
-                          ],
-                        ),
-                ),
-              ),
               Form(
                 child: Padding(
                   padding: .directional(start: 32),

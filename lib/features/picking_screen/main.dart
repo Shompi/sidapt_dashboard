@@ -276,13 +276,27 @@ class _PickingScreenState extends State<PickingScreen> {
               ],
             ),
             if (_items?[0].cliente != null)
-              Align(
-                alignment: .centerLeft,
-                child: Text(
-                  _items![0].cliente,
-                  textAlign: .start,
-                  style: textTheme.displaySmall,
-                ),
+              Column(
+                children: [
+                  Align(
+                    alignment: .centerLeft,
+                    child: Text(
+                      _items![0].cliente,
+                      textAlign: .start,
+                      style: textTheme.displaySmall,
+                    ),
+                  ),
+                  Align(
+                    alignment: .centerLeft,
+                    child: SelectableText(
+                      _items![0].oc,
+                      textAlign: .start,
+                      style: textTheme.headlineSmall?.copyWith(
+                        color: hintColor
+                      )
+                    ),
+                  )
+                ],
               ),
             const SizedBox(height: 16),
             Expanded(child: _buildBody(context)),
