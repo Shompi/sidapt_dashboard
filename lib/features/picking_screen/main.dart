@@ -15,6 +15,14 @@ class _PickingScreenState extends State<PickingScreen> {
   String? _error;
   List<ApiPicking>? _items;
 
+  final List<Color> _tileColors = [
+    const Color.fromARGB(25, 33, 150, 243),
+    // const Color.fromARGB(25, 244, 67, 54),
+    const Color.fromARGB(25, 76, 175, 80),
+  ];
+
+  final List<Color> _tileBorderColors = [Colors.blue, /* Colors.red, */ Colors.green];
+
   final ScrollController _pickingInfoScrollController = ScrollController();
   final TextEditingController _pickingSearchTextController =
       TextEditingController();
@@ -123,16 +131,15 @@ class _PickingScreenState extends State<PickingScreen> {
                     decoration: BoxDecoration(
                       border: Border(
                         left: BorderSide(
-                          color: i % 2 == 0 ? Colors.blue : Colors.green,
+                          color:
+                              _tileBorderColors[i % _tileBorderColors.length],
                           width: 5,
                         ),
                       ),
                     ),
                     child: ListTile(
                       contentPadding: .symmetric(horizontal: 24, vertical: 8),
-                      tileColor: i % 2 == 0
-                          ? const Color.fromARGB(17, 33, 149, 243)
-                          : const Color.fromARGB(17, 76, 175, 79),
+                      tileColor: _tileColors[i % _tileColors.length],
                       title: Row(
                         mainAxisAlignment: .start,
                         spacing: 8,
@@ -146,11 +153,11 @@ class _PickingScreenState extends State<PickingScreen> {
                             ),
                           ),
                           SizedBox(
-                            width: 100,
+                            width: 125,
                             child: Text(
                               item.codigo,
                               textAlign: .start,
-                              style: textTheme.titleMedium?.copyWith(
+                              style: textTheme.titleLarge?.copyWith(
                                 color: colors.onSurfaceVariant,
                                 fontWeight: .bold,
                               ),
@@ -159,7 +166,7 @@ class _PickingScreenState extends State<PickingScreen> {
                           Flexible(
                             child: Text(
                               item.descripcion,
-                              style: textTheme.bodyLarge,
+                              style: textTheme.titleLarge,
                             ),
                           ),
                         ],
@@ -258,44 +265,49 @@ class _PickingScreenState extends State<PickingScreen> {
                     ),
                   ],
                 ),
-                Column(
-                  children: [
-                    if (_items != null)
-                      Text(
-                        _items?[0].responsable ?? "",
-                        style: textTheme.displayMedium?.copyWith(
-                          fontWeight: .bold,
-                        ),
-                      ),
-                    SelectableText(
-                      _items?[0].listaPicking.toString() ?? "-",
-                      style: textTheme.headlineMedium,
-                    ),
-                  ],
-                ),
               ],
             ),
             if (_items?[0].cliente != null)
-              Column(
+              Row(
                 children: [
-                  Align(
-                    alignment: .centerLeft,
-                    child: Text(
-                      _items![0].cliente,
-                      textAlign: .start,
-                      style: textTheme.displaySmall,
-                    ),
+                  Column(
+                    children: [
+                      Align(
+                        alignment: .centerLeft,
+                        child: Text(
+                          _items![0].cliente,
+                          textAlign: .start,
+                          style: textTheme.displaySmall,
+                        ),
+                      ),
+                      Align(
+                        alignment: .centerLeft,
+                        child: SelectableText(
+                          _items![0].oc,
+                          textAlign: .start,
+                          style: textTheme.headlineSmall?.copyWith(
+                            color: hintColor,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  Align(
-                    alignment: .centerLeft,
-                    child: SelectableText(
-                      _items![0].oc,
-                      textAlign: .start,
-                      style: textTheme.headlineSmall?.copyWith(
-                        color: hintColor
-                      )
-                    ),
-                  )
+                  Spacer(),
+                  Column(
+                    children: [
+                      if (_items != null)
+                        Text(
+                          _items?[0].responsable ?? "",
+                          style: textTheme.displayMedium?.copyWith(
+                            fontWeight: .bold,
+                          ),
+                        ),
+                      SelectableText(
+                        _items?[0].listaPicking.toString() ?? "-",
+                        style: textTheme.headlineMedium,
+                      ),
+                    ],
+                  ),
                 ],
               ),
             const SizedBox(height: 16),
