@@ -16,6 +16,7 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
   final TextEditingController _textController = TextEditingController();
   SplayTreeMap<String, Product>? _productIndex;
   Product? _foundProduct;
+  bool _hasStartedSearching = false;
 
   @override
   void initState() {
@@ -29,10 +30,13 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
   }
 
   void logFormChange(String d) {
+    var foundProduct =
+        _productIndex?[d.split(";").first.toString().trim().toUpperCase()];
+
     setState(() {
+      _hasStartedSearching = true;
       _qrData = d;
-      _foundProduct =
-          _productIndex?[d.split(";").first.toString().trim().toUpperCase()];
+      _foundProduct = foundProduct;
     });
   }
 
@@ -71,7 +75,21 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
             ),
             child: Padding(
               padding: EdgeInsets.all(12),
-              child: _foundProduct == null
+              child: _hasStartedSearching == false
+                  ? Column(
+                      mainAxisSize: .min,
+                      crossAxisAlignment: .center,
+                      mainAxisAlignment: .center,
+                      children: [
+                        Text(
+                          "...",
+                          style: textTheme.displaySmall?.copyWith(
+                            color: hintColor,
+                          ),
+                        ),
+                      ],
+                    )
+                  : _foundProduct == null
                   ? Column(
                       mainAxisSize: .min,
                       crossAxisAlignment: .center,
