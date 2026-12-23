@@ -215,7 +215,6 @@ class _PickingScreenState extends State<PickingScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final hintColor = Theme.of(context).hintColor;
-    final primaryTextColor = Theme.of(context).colorScheme.onPrimaryContainer;
 
     return Center(
       child: Padding(

@@ -16,12 +16,12 @@ class ArticleIndexLoader {
       final values = item.split(":").toList();
       String codigo = "N/A";
       String descripcion = "N/A";
+      // ignore: non_constant_identifier_names
       String sku_proveedor = "N/A";
+      // ignore: non_constant_identifier_names
       String nombre_proveedor = "N/A";
 
       if (values.length < 4) {
-        print("Malformed Row");
-        print("$codigo $descripcion $sku_proveedor $nombre_proveedor");
         return null;
       }
 
@@ -33,15 +33,15 @@ class ArticleIndexLoader {
       return Product(codigo, descripcion, sku_proveedor, nombre_proveedor);
     }).toList();
 
-    SplayTreeMap<String, Product> _productMap = SplayTreeMap();
+    SplayTreeMap<String, Product> productMap = SplayTreeMap();
 
     for (var product in products) {
       if (product == null) continue;
 
-      _productMap[product.codigo] = product;
+      productMap[product.codigo] = product;
     }
 
-    return _productMap;
+    return productMap;
   }
 }
 
@@ -55,6 +55,8 @@ class Product {
 
   final String codigo;
   final String descripcion;
+  // ignore: non_constant_identifier_names
   final String sku_proveedor;
+  // ignore: non_constant_identifier_names
   final String nombre_proveedor;
 }
